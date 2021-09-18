@@ -12,5 +12,3 @@ spec:
     labelSelectors:
       app: worker
   duration: '60s'
-  scheduler:
-    cron: '@every 5m'

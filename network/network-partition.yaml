@@ -20,5 +20,3 @@ spec:
       labelSelectors:
         app: postgres
   duration: 2m
-  scheduler:
-    cron: '@every 10m'

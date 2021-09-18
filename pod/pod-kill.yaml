@@ -13,5 +13,3 @@ spec:
     labelSelectors:
         app: api
   gracePeriod: 0
-  scheduler:
-    cron: '@every 2m'

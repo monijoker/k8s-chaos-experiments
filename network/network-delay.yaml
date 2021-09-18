@@ -24,5 +24,3 @@ spec:
       labelSelectors:
         app: payments
   duration: "5m"
-  scheduler:
-    cron: "@every 15m"
