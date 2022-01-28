@@ -8,10 +8,14 @@ production.
 
     network/   NetworkChaos: partition, latency
     pod/       PodChaos: pod-failure, pod-kill
+    litmus/    Litmus ChaosEngine: pod-delete
 
 ## Prerequisites
 
 - Chaos Mesh installed in the cluster
+- for `litmus/`: Litmus operator, the `pod-delete` ChaosExperiment and a
+  `pod-delete-sa` service account with the RBAC from the Litmus docs, all in
+  the app namespace
 - a `chaos-testing` namespace for the chaos objects
 - target workloads in the `shop` namespace labelled `app=<name>`
   (change the selectors to match your apps)

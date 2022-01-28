@@ -1,0 +1,26 @@
+apiVersion: litmuschaos.io/v1alpha1
+kind: ChaosEngine
+metadata:
+  name: cart-pod-delete
+  namespace: shop
+spec:
+  engineState: active
+  appinfo:
+    appns: shop
+    applabel: app=cart
+    appkind: deployment
+  chaosServiceAccount: pod-delete-sa
+  jobCleanUpPolicy: delete
+  experiments:
+    - name: pod-delete
+      spec:
+        components:
+          env:
+            - name: TOTAL_CHAOS_DURATION
+              value: "60"
+            - name: CHAOS_INTERVAL
+              value: "15"
+            - name: FORCE
+              value: "false"
+            - name: PODS_AFFECTED_PERC
+              value: "50"
