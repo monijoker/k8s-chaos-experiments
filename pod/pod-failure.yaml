@@ -11,4 +11,4 @@ spec:
       - shop
     labelSelectors:
       app: worker
-  duration: '60s'
+  duration: "60s"

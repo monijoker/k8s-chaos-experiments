@@ -6,10 +6,10 @@ metadata:
 spec:
   action: pod-kill
   mode: fixed-percent
-  value: '30'
+  value: "30"
   selector:
     namespaces:
-        - shop
+      - shop
     labelSelectors:
-        app: api
+      app: api
   gracePeriod: 0
