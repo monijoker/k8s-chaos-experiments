@@ -9,6 +9,7 @@ production.
     network/   NetworkChaos: partition, latency
     pod/       PodChaos: pod-failure, pod-kill
     litmus/    Litmus ChaosEngine: pod-delete
+    stress/    StressChaos: cpu (commented example)
 
 ## Prerequisites
 
@@ -27,7 +28,7 @@ production.
 
 Check what is running:
 
-    kubectl -n chaos-testing get networkchaos,podchaos
+    kubectl -n chaos-testing get networkchaos,podchaos,stresschaos
     kubectl -n chaos-testing describe networkchaos api-latency
 
 Stop an experiment early by deleting it:

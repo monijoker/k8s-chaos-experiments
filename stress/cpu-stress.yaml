@@ -1,0 +1,23 @@
+# CPU stress on a single api pod.
+# Useful to see how the HPA and the latency SLO react when one replica
+# gets slow instead of dying.
+apiVersion: chaos-mesh.org/v1alpha1
+kind: StressChaos
+metadata:
+  name: api-cpu-stress
+  namespace: chaos-testing
+spec:
+  mode: one              # pick one random pod matching the selector
+  selector:
+    namespaces:
+      - shop
+    labelSelectors:
+      app: api
+  stressors:
+    cpu:
+      workers: 2         # number of stress workers
+      load: 80           # load per worker, percent
+  # limit the stress to one container if the pod has sidecars
+  # containerNames:
+  #   - api
+  duration: "3m"         # recovered automatically after this
